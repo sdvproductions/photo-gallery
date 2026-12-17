@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- New logo and icons: a red six-blade camera aperture on a black disc with
+  a thin white ring, flat like CineDNA's mark and in the SDV Productions
+  family. It replaces the placeholder "T" in the favicon (`favicon.ico` and
+  `icon.tsx`), the iOS icon and the PWA icons; the mark lives in
+  `src/lib/brand-mark.ts`.
 - Admin photo metadata: the Location field is now a type-ahead search
   (`LocationAutocomplete`, built on base-ui's `Combobox`) against
   OpenStreetMap's Nominatim geocoder (proxied through

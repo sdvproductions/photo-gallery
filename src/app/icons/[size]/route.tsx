@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 
+import { BRAND_MARK_DATA_URI } from "@/lib/brand-mark";
+
 // Manifest icon sizes (src/app/manifest.ts) — kept as their own route
 // (rather than Next's icon.tsx convention, which is a single fixed size
 // and appends a build hash to its URL) so the manifest can reference a
@@ -20,11 +22,10 @@ export async function GET(
 
   const px = SIZES[size as Size];
   // Maskable icons get masked to a shape (circle, squircle, ...) by the OS,
-  // which crops toward the center — pad the glyph well inside that "safe
-  // zone" so it isn't clipped. Non-maskable icons only need enough padding
-  // to not touch the edge.
+  // which crops toward the center: there the mark sits on a black square,
+  // inside the 80% "safe zone". The others are the round mark itself.
   const isMaskable = size === "512-maskable";
-  const glyphSize = Math.round(px * (isMaskable ? 0.42 : 0.58));
+  const markSize = isMaskable ? Math.round(px * 0.78) : px;
 
   return new ImageResponse(
     <div
@@ -34,20 +35,10 @@ export async function GET(
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#111111",
+        background: isMaskable ? "#000000" : "transparent",
       }}
     >
-      <div
-        style={{
-          fontSize: glyphSize,
-          fontWeight: 700,
-          color: "#c0392b",
-          fontFamily: "sans-serif",
-          lineHeight: 1,
-        }}
-      >
-        T
-      </div>
+      <img src={BRAND_MARK_DATA_URI} width={markSize} height={markSize} alt="" />
     </div>,
     { width: px, height: px },
   );
