@@ -48,6 +48,17 @@ COPY prisma ./prisma
 RUN node_modules/.bin/prisma generate
 CMD ["node_modules/.bin/prisma", "migrate", "deploy"]
 
+# --- migrate: only the Prisma CLI and the migrations, for the deploy's
+# `prisma migrate deploy`. The full `migrator` above carries every
+# node_modules (~1.7 GB) and took most of the deploy time to build and load
+# on the homelab disk; it stays for the seed script. Keep this version equal
+# to `prisma` in package.json (checked by src/lib/dockerfile.test.ts).
+FROM base AS migrate
+WORKDIR /app
+RUN npm install --no-save --no-audit --no-fund prisma@6.19.3
+COPY prisma ./prisma
+CMD ["node_modules/.bin/prisma", "migrate", "deploy"]
+
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
