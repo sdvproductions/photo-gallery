@@ -85,9 +85,9 @@ jobs:
 
       - name: Run migrations
         run: |
-          docker build --target migrator -t photo-gallery-migrator .
+          docker build --target migrate -t photo-gallery-migrate .
           docker run --rm --network photo-gallery-net --env-file .env \
-            photo-gallery-migrator
+            photo-gallery-migrate
 
       # `docker compose build app` — not used here — silently drops the
       # `network: host` build option's actual effect: BuildKit gates

@@ -66,6 +66,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Deploy: migrations run from a new slim `migrate` image (the Prisma CLI
+  and the migrations only) instead of the full `migrator` image with every
+  `node_modules` (~1.7 GB), whose build and load into Docker took most of
+  the deploy time on the homelab disk (28 minutes in the last run). The
+  full `migrator` stays for the seed script.
 - The deploy pipeline's "Build and deploy app" step could fail with
   `Can't reach database server at db:5432` from inside `RUN pnpm build`
   even with the network-attached buildx builder correctly set up and

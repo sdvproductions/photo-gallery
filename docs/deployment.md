@@ -305,9 +305,11 @@ for debugging what the workflow does:
 ```bash
 git pull
 docker compose up -d db          # make sure it's running/healthy
-docker build --target migrator -t photo-gallery-migrator .
+# the slim `migrate` target: Prisma CLI + migrations only (the full
+# `migrator` is for the seed, see above)
+docker build --target migrate -t photo-gallery-migrate .
 docker run --rm --network photo-gallery-net --env-file .env \
-  photo-gallery-migrator
+  photo-gallery-migrate
 set -a; source .env; set +a
 docker buildx build \
   --network host --allow network.host \
